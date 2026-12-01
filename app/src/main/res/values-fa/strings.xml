@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">قبله‌یاب</string>
+
+    <!-- Header & Controls -->
+    <string name="language_toggle">EN</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="map_mode_north_up">شمال‌بالا</string>
+    <string name="map_mode_heading_up">جهتِ نگاه‌بالا</string>
+    <string name="expand_map">بزرگ‌نمایی نقشه</string>
+    <string name="collapse_map">کوچک‌نمایی نقشه</string>
+    <string name="center_on_user">موقعیت من</string>
+    <string name="show_full_route">مسیر تا کعبه</string>
+
+    <!-- Compass & Qibla Readouts -->
+    <string name="qibla_bearing_label">زاویه قبله</string>
+    <string name="device_heading_label">جهت گوشی</string>
+    <string name="distance_to_kaaba_label">فاصله تا کعبه</string>
+    <string name="qibla_aligned">رو به قبله هستید</string>
+    <string name="turn_right_fmt">%d° به راست بچرخید</string>
+    <string name="turn_left_fmt">%d° به چپ بچرخید</string>
+    <string name="true_north_badge">شمال جغرافیایی</string>
+    <string name="declination_fmt">انحراف مغناطیسی: %+.1f°</string>
+    <string name="km_fmt">%,d کیلومتر</string>
+    <string name="meters_fmt">%d متر</string>
+    <string name="kaaba_name">کعبه مشرفه</string>
+    <string name="city_unknown">موقعیت فعلی</string>
+    <string name="offline_cached_city_fmt">%s (ذخیره‌شده)</string>
+
+    <!-- Cardinal & Intercardinal -->
+    <string name="dir_n">ش</string>
+    <string name="dir_ne">ش‌ق</string>
+    <string name="dir_e">ق</string>
+    <string name="dir_se">ج‌ق</string>
+    <string name="dir_s">ج</string>
+    <string name="dir_sw">ج‌غ</string>
+    <string name="dir_w">غ</string>
+    <string name="dir_nw">ش‌غ</string>
+
+    <!-- Accuracy, Sensor & Network Statuses -->
+    <string name="status_calibration_needed">تداخل مغناطیسی یا دقت پایین قطب‌نما؛ گوشی را به شکل ∞ حرکت دهید.</string>
+    <string name="status_no_compass_sensor">حسگر قطب‌نما در این دستگاه موجود نیست؛ زاویه قبله و نقشه همچنان دقیق هستند.</string>
+    <string name="status_low_gps_accuracy">دقت مکان‌یابی پایین است (±%d متر)؛ در فضای باز دقت بیشتری می‌گیرید.</string>
+    <string name="status_offline_mode">اتصال اینترنت قطع است؛ محاسبهٔ قبله بدون اینترنت کار می‌کند اما نقشه به اینترنت نیاز دارد.</string>
+    <string name="status_map_load_error">بارگذاری نقشه ناموفق بود؛ قطب‌نما و زاویه قبله به‌صورت آفلاین فعال هستند.</string>
+
+    <!-- Location Permission -->
+    <string name="permission_title">نیاز به دسترسی موقعیت مکانی</string>
+    <string name="permission_rationale">قبله‌یاب فقط روی همین دستگاه از مختصات شما برای محاسبهٔ دقیق مسیر دایرهٔ عظیمه تا کعبه و انحراف مغناطیسی استفاده می‌کند. پس از دریافت مختصات، محاسبهٔ قبله به اینترنت وابسته نیست.</string>
+    <string name="permission_grant_button">اجازهٔ دسترسی مکان</string>
+    <string name="permission_open_settings">باز کردن تنظیمات</string>
+    <string name="permission_denied_banner">مجوز مکان داده نشده است؛ برای محاسبهٔ قبله از موقعیت شما، دسترسی مکان را فعال کنید.</string>
+</resources>

@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">Qibla Finder</string>
+
+    <!-- Header & Controls -->
+    <string name="language_toggle">فارسی</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="map_mode_north_up">North Up</string>
+    <string name="map_mode_heading_up">Heading Up</string>
+    <string name="expand_map">Expand map</string>
+    <string name="collapse_map">Collapse map</string>
+    <string name="center_on_user">Center on me</string>
+    <string name="show_full_route">Show route to Kaaba</string>
+
+    <!-- Compass & Qibla Readouts -->
+    <string name="qibla_bearing_label">Qibla</string>
+    <string name="device_heading_label">Heading</string>
+    <string name="distance_to_kaaba_label">Distance</string>
+    <string name="qibla_aligned">Aligned with Qibla</string>
+    <string name="turn_right_fmt">Turn right %d°</string>
+    <string name="turn_left_fmt">Turn left %d°</string>
+    <string name="true_north_badge">True North</string>
+    <string name="declination_fmt">Mag. Declination: %+.1f°</string>
+    <string name="km_fmt">%,d km</string>
+    <string name="meters_fmt">%d m</string>
+    <string name="kaaba_name">Holy Kaaba</string>
+    <string name="city_unknown">Current Location</string>
+    <string name="offline_cached_city_fmt">%s (cached)</string>
+
+    <!-- Cardinal & Intercardinal -->
+    <string name="dir_n">N</string>
+    <string name="dir_ne">NE</string>
+    <string name="dir_e">E</string>
+    <string name="dir_se">SE</string>
+    <string name="dir_s">S</string>
+    <string name="dir_sw">SW</string>
+    <string name="dir_w">W</string>
+    <string name="dir_nw">NW</string>
+
+    <!-- Accuracy, Sensor & Network Statuses -->
+    <string name="status_calibration_needed">Magnetic interference or low compass accuracy. Move phone in a figure-8 motion.</string>
+    <string name="status_no_compass_sensor">Compass sensor unavailable on this device. Map route and Qibla angle remain accurate.</string>
+    <string name="status_low_gps_accuracy">Low GPS accuracy (±%dm). Move to an open area for better precision.</string>
+    <string name="status_offline_mode">Offline mode: Qibla calculation works normally, but map tiles require internet.</string>
+    <string name="status_map_load_error">Unable to load map tiles. Qibla angle and compass continue working offline.</string>
+
+    <!-- Location Permission -->
+    <string name="permission_title">Location Needed for Qibla</string>
+    <string name="permission_rationale">Qibla Finder uses your coordinates only on this device to calculate the exact great-circle angle to the Kaaba and magnetic declination. Once obtained, Qibla works offline.</string>
+    <string name="permission_grant_button">Allow Location</string>
+    <string name="permission_open_settings">Open Settings</string>
+    <string name="permission_denied_banner">Location permission denied. Grant location access to compute Qibla from your position.</string>
+</resources>

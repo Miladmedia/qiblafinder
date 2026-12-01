@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.QiblaFinder" parent="android:Theme.Material.NoActionBar" />
+</resources>

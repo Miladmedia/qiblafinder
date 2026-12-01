@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer minimalist compass ring -->
+    <path
+        android:pathData="M54,22 A32,32 0 1,1 53.99,22 Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="#D1FAE5"
+        android:fillColor="#00000000" />
+    <!-- North tick -->
+    <path
+        android:fillColor="#F43F5E"
+        android:pathData="M54,18 L57,24 L51,24 Z" />
+    <!-- Qibla emerald needle pointing NE (~45 deg) -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M73,35 L58,56 L52,50 Z" />
+    <!-- Counter needle -->
+    <path
+        android:fillColor="#6EE7B7"
+        android:fillAlpha="0.45"
+        android:pathData="M35,73 L50,52 L56,58 Z" />
+    <!-- Kaaba geometric center -->
+    <path
+        android:fillColor="#ECFDF5"
+        android:pathData="M54,48.5 L59.5,54 L54,59.5 L48.5,54 Z" />
+</vector>

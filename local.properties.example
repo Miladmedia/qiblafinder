@@ -1,0 +1,4 @@
+# Optional: If you use a commercial MapLibre-compatible tile provider (e.g., MapTiler),
+# place your API key here. By default, QiblaFinder uses public OpenFreeMap styles
+# and requires NO API key or billing account.
+# MAPLIBRE_TILE_API_KEY=your_optional_key_here
