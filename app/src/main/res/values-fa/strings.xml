@@ -25,7 +25,9 @@
     <string name="meters_fmt">%d متر</string>
     <string name="kaaba_name">کعبه مشرفه</string>
     <string name="city_unknown">موقعیت فعلی</string>
-    <string name="offline_cached_city_fmt">%s (ذخیره‌شده)</string>
+    <string name="current_city_fmt">موقعیت فعلی : %s</string>
+    <string name="offline_cached_city_fmt">موقعیت فعلی : %s (ذخیره‌شده)</string>
+    <string name="footer_credit">ساخته شده توسط میلاد مدیا (milad-media.ir)</string>
 
     <!-- Cardinal & Intercardinal -->
     <string name="dir_n">ش</string>

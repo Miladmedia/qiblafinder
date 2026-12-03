@@ -1,6 +1,7 @@
 package com.qiblafinder.app.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +40,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.qiblafinder.app.R
@@ -86,7 +88,7 @@ fun QiblaScreen(
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Top Header: Title + City Pill + Language & Theme Toggles
+            // Top Header: Title + Small City Label + Language & Theme Toggles
             TopHeaderBar(
                 cityName = uiState.locationInfo?.cityName,
                 isCachedOffline = uiState.locationInfo?.isCachedOffline == true && !uiState.isOnline,
@@ -212,7 +214,31 @@ fun QiblaScreen(
                     }
                 }
             }
+
+            // Centered Footer Credit inside a rounded pill
+            FooterCreditBadge(
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
         }
+    }
+}
+
+@Composable
+private fun FooterCreditBadge(modifier: Modifier = Modifier) {
+    val colors = LocalQiblaColors.current
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = colors.glassSurface,
+        border = BorderStroke(1.dp, colors.glassBorder)
+    ) {
+        Text(
+            text = stringResource(R.string.footer_credit),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+        )
     }
 }
 
@@ -241,7 +267,8 @@ private fun TopHeaderBar(
                 val cityText = when {
                     !cityName.isNullOrBlank() && isCachedOffline ->
                         stringResource(R.string.offline_cached_city_fmt, cityName)
-                    !cityName.isNullOrBlank() -> cityName
+                    !cityName.isNullOrBlank() ->
+                        stringResource(R.string.current_city_fmt, cityName)
                     else -> stringResource(R.string.city_unknown)
                 }
                 Row(
@@ -252,11 +279,11 @@ private fun TopHeaderBar(
                         imageVector = Icons.Rounded.LocationOn,
                         contentDescription = null,
                         tint = colors.qiblaGreen,
-                        modifier = Modifier.size(14.dp)
+                        modifier = Modifier.size(12.dp)
                     )
                     Text(
                         text = cityText,
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall,
                         color = colors.textSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

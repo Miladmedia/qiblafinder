@@ -25,7 +25,9 @@
     <string name="meters_fmt">%d m</string>
     <string name="kaaba_name">Holy Kaaba</string>
     <string name="city_unknown">Current Location</string>
-    <string name="offline_cached_city_fmt">%s (cached)</string>
+    <string name="current_city_fmt">Current Location: %s</string>
+    <string name="offline_cached_city_fmt">Current Location: %s (cached)</string>
+    <string name="footer_credit">Made by Milad Media (milad-media.ir)</string>
 
     <!-- Cardinal & Intercardinal -->
     <string name="dir_n">N</string>
