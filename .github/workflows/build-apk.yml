@@ -34,57 +34,59 @@ jobs:
       - name: Build Release APK
         run: gradle assembleRelease --stacktrace
 
-      - name: Sign Release APK
+      - name: Sign Release APKs
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
-          ALIGNED_APK="app/build/outputs/apk/release/app-release-aligned.apk"
-          SIGNED_APK="app/build/outputs/apk/release/QiblaFinder-release.apk"
+          RELEASE_DIR="app/build/outputs/apk/release"
+          OUT_DIR="app/build/outputs/apk/release/signed"
+          mkdir -p "$OUT_DIR"
 
           BUILD_TOOLS_DIR=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
 
-          "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$UNSIGNED_APK" "$ALIGNED_APK"
-
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
-            "$BUILD_TOOLS_DIR/apksigner" sign \
-              --ks release.keystore \
-              --ks-pass "pass:$KEYSTORE_PASSWORD" \
-              --ks-key-alias "$KEY_ALIAS" \
-              --key-pass "pass:$KEY_PASSWORD" \
-              --out "$SIGNED_APK" \
-              "$ALIGNED_APK"
-            rm -f release.keystore
+            KS_FILE="release.keystore"
+            KS_PASS="$KEYSTORE_PASSWORD"
+            KS_ALIAS="$KEY_ALIAS"
+            KEY_PASS="$KEY_PASSWORD"
           else
             keytool -genkeypair -v \
               -keystore temp-release.keystore \
               -alias qiblafinder \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -storepass android \
-              -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass android -keypass android \
               -dname "CN=QiblaFinder, OU=MiladMedia, O=MiladMedia, L=Tehran, C=IR"
-
-            "$BUILD_TOOLS_DIR/apksigner" sign \
-              --ks temp-release.keystore \
-              --ks-pass pass:android \
-              --ks-key-alias qiblafinder \
-              --key-pass pass:android \
-              --out "$SIGNED_APK" \
-              "$ALIGNED_APK"
-            rm -f temp-release.keystore
+            KS_FILE="temp-release.keystore"
+            KS_PASS="android"
+            KS_ALIAS="qiblafinder"
+            KEY_PASS="android"
           fi
 
-          "$BUILD_TOOLS_DIR/apksigner" verify "$SIGNED_APK"
+          for UNSIGNED_APK in "$RELEASE_DIR"/*-unsigned.apk; do
+            BASE_NAME=$(basename "$UNSIGNED_APK" -unsigned.apk)
+            ALIGNED_APK="$RELEASE_DIR/${BASE_NAME}-aligned.apk"
+            SIGNED_APK="$OUT_DIR/QiblaFinder-${BASE_NAME#app-}.apk"
 
-      - name: Upload Release APK Artifact
+            "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+            "$BUILD_TOOLS_DIR/apksigner" sign \
+              --ks "$KS_FILE" \
+              --ks-pass "pass:$KS_PASS" \
+              --ks-key-alias "$KS_ALIAS" \
+              --key-pass "pass:$KEY_PASS" \
+              --out "$SIGNED_APK" \
+              "$ALIGNED_APK"
+            "$BUILD_TOOLS_DIR/apksigner" verify "$SIGNED_APK"
+          done
+
+          rm -f release.keystore temp-release.keystore
+
+      - name: Upload Release APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: QiblaFinder-release-apk
-          path: app/build/outputs/apk/release/QiblaFinder-release.apk
+          name: QiblaFinder-release-apks
+          path: app/build/outputs/apk/release/signed/*.apk
           retention-days: 30
